@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>HIGHER or LOWER — Number Guessing Game</title>
+<title>Number Guessing Game</title>
 <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" />
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -164,29 +164,29 @@
  
 <div class="wrapper">
   <header>
-    <div class="game-title">MIND DUEL</div>
-    <div class="game-subtitle">// number guessing · 1 vs AI</div>
+    <div class="game-title">HIGHER or LOWER</div>
+    <div class="game-subtitle">Guess the number · You vs Hilo</div>
   </header>
  
   <!-- SETUP -->
   <div id="screen-setup" class="screen active card">
-    <div class="lbl">// New Game</div>
+    <div class="lbl">Social Media Viral Game</div>
     <div class="setup-title">Pick your secret number</div>
-    <div class="setup-desc">Choose any number from 1–100. The AI will pick one too. You take turns guessing — first to crack the other's number wins!</div>
+    <div class="setup-desc">Choose any number from 1–100. Hilo - the AI, will pick one too. You take turns guessing — first to crack the other's number wins!</div>
  
     <div class="lbl" style="margin-bottom:12px;">Choose difficulty</div>
     <div class="diff-row">
       <button class="diff-btn easy selected" onclick="selectDiff('easy', this)">
         <span class="diff-icon"></span>Easy
-        <span class="diff-desc">AI guesses casually</span>
+        <span class="diff-desc">Hilo guesses casually</span>
       </button>
       <button class="diff-btn medium" onclick="selectDiff('medium', this)">
         <span class="diff-icon"></span>Medium
-        <span class="diff-desc">AI thinks harder</span>
+        <span class="diff-desc">Hilo thinks harder</span>
       </button>
       <button class="diff-btn hard" onclick="selectDiff('hard', this)">
         <span class="diff-icon"></span>Hard
-        <span class="diff-desc">AI is near-perfect</span>
+        <span class="diff-desc">Hilo is near-perfect</span>
       </button>
     </div>
  
@@ -207,19 +207,19 @@
         </div>
         <div class="sdiv">WINS</div>
         <div>
-          <div class="pname ai">AI</div>
+          <div class="pname ai">Hilo</div>
           <div class="snum" id="scoreAI" style="color:var(--accent3)">0</div>
           <div class="diff-badge easy" id="diffBadge">easy</div>
         </div>
       </div>
     </div>
  
-    <div class="turn-banner your-turn" id="turnBanner">Your Turn — Guess the AI's number</div>
+    <div class="turn-banner your-turn" id="turnBanner">Your Turn — Guess the Hilo's number</div>
  
     <div class="card">
       <div style="font-size:0.62rem;font-family:'DM Mono',monospace;letter-spacing:0.12em;color:var(--muted);text-transform:uppercase;margin-bottom:14px;">Known Ranges</div>
       <div style="margin-bottom:14px;">
-        <div class="rlabel" style="color:var(--accent)">YOUR GUESS RANGE — AI's number is between:</div>
+        <div class="rlabel" style="color:var(--accent)">YOUR GUESS RANGE — Hilo's number is between:</div>
         <div class="range-row">
           <div class="rbox"><div class="rl">Low</div><div class="rv" id="aiLow">1</div></div>
           <div class="rarrow">→</div>
@@ -227,7 +227,7 @@
         </div>
       </div>
       <div>
-        <div class="rlabel" style="color:var(--accent3)">AI'S GUESS RANGE — Your number is between:</div>
+        <div class="rlabel" style="color:var(--accent3)">Hilo'S GUESS RANGE — Your number is between:</div>
         <div class="range-row">
           <div class="rbox"><div class="rl">Low</div><div class="rv" id="youLow">1</div></div>
           <div class="rarrow">→</div>
@@ -255,7 +255,7 @@
  
       <!-- AI TURN feedback -->
       <div id="panelAIFeedback" style="display:none">
-        <div class="slabel">// AI's turn — it guessed your number as:</div>
+        <div class="slabel">// Hilo's turn — it guessed your number as:</div>
         <div class="ai-guess-box">
           <div class="ai-guess-num" id="aiGuessDisplay">—</div>
           <div class="ai-guess-sub">Is your secret number lower, higher, or exactly correct?</div>
@@ -269,7 +269,7 @@
  
       <!-- THINKING -->
       <div id="panelThinking" style="display:none">
-        <div class="thinking">AI is thinking…<div class="dots" style="margin-top:10px"><span></span><span></span><span></span></div></div>
+        <div class="thinking">Hilo is thinking…<div class="dots" style="margin-top:10px"><span></span><span></span><span></span></div></div>
       </div>
  
     </div>
@@ -287,7 +287,7 @@
     <div class="rd" id="resultDesc"></div>
     <div class="reveal-row">
       <div class="rrev yb"><div class="rl2">Your Number</div><div class="rn" id="revealYou">—</div></div>
-      <div class="rrev ab"><div class="rl2">AI's Number</div><div class="rn" id="revealAI">—</div></div>
+      <div class="rrev ab"><div class="rl2">Hilo's Number</div><div class="rn" id="revealAI">—</div></div>
     </div>
     <div class="rbtns">
       <button class="btn btn-primary" onclick="playAgain()">Play Again</button>
@@ -369,11 +369,11 @@ function startGame() {
   updateRanges();
   showScreen('game');
  
-  const diffLabel = difficulty === 'easy' ? '😌 Easy' : difficulty === 'medium' ? '🧠 Medium' : '🔥 Hard';
+  const diffLabel = difficulty === 'easy' ? 'Easy' : difficulty === 'medium' ? 'Medium' : 'Hard';
   addLog('sys', `New game · Difficulty: <strong>${diffLabel}</strong> · Your secret: <strong>${mySecret}</strong>`);
   addLog('sys', turn === 'you'
     ? '🎯 You go first — guess the AI\'s number!'
-    : '🤖 AI goes first — give feedback on its guess.');
+    : '🤖 Hilo goes first — give feedback on its guess.');
   updateBanner();
  
   if (turn === 'you') showPanel('guess');
@@ -406,7 +406,7 @@ function showPanel(n) {
 function updateBanner() {
   const b = document.getElementById('turnBanner');
   if (turn === 'you') { b.className = 'turn-banner your-turn'; b.textContent = '🎯 Your Turn — Guess the AI\'s number'; }
-  else                { b.className = 'turn-banner ai-turn';   b.textContent = '🤖 AI\'s Turn — Give feedback on its guess'; }
+  else                { b.className = 'turn-banner ai-turn';   b.textContent = '🤖 Hilo\'s Turn — Give feedback on its guess'; }
 }
  
 // ── Your Guess ─────────────────────────────────────────────────────────────
@@ -435,18 +435,18 @@ function submitGuess() {
 function aiTurn() {
   aiCurrentGuess = aiPickGuess(youLow, youHigh);
   document.getElementById('aiGuessDisplay').textContent = aiCurrentGuess;
-  addLog('ai', `AI guesses <strong>${aiCurrentGuess}</strong> — lower, higher, or correct?`);
+  addLog('ai', `Hilo guesses <strong>${aiCurrentGuess}</strong> — lower, higher, or correct?`);
   showPanel('feedback');
 }
  
 // ── Feedback ───────────────────────────────────────────────────────────────
 function giveFeedback(res) {
   if (res === 'equal') {
-    addLog('you', `Feedback: <span class="tag correct">Correct! 🎯</span> — AI found your number!`);
+    addLog('you', `Feedback: <span class="tag correct">Correct! 🎯</span> — Hilo found your number!`);
     endRound('ai'); return;
   }
-  if (res === 'lower')  { youHigh = Math.min(youHigh, aiCurrentGuess - 1); addLog('you', `Feedback: <span class="tag lower">Lower ↓</span> → AI range now ${youLow}–${youHigh}`); }
-  else                  { youLow  = Math.max(youLow,  aiCurrentGuess + 1); addLog('you', `Feedback: <span class="tag higher">Higher ↑</span> → AI range now ${youLow}–${youHigh}`); }
+  if (res === 'lower')  { youHigh = Math.min(youHigh, aiCurrentGuess - 1); addLog('you', `Feedback: <span class="tag lower">Lower ↓</span> → Hilo range now ${youLow}–${youHigh}`); }
+  else                  { youLow  = Math.max(youLow,  aiCurrentGuess + 1); addLog('you', `Feedback: <span class="tag higher">Higher ↑</span> → Hilo range now ${youLow}–${youHigh}`); }
   updateRanges(); turn = 'you'; updateBanner(); showPanel('guess');
 }
  
@@ -456,11 +456,11 @@ function endRound(winner) {
   if (winner === 'you') {
     scoreYou++; document.getElementById('scoreYou').textContent = scoreYou;
     t.className = 'rt win'; t.textContent = '🏆 You Win!';
-    d.textContent = `You cracked the AI's number (${aiSecret}) before it guessed yours (${mySecret}). Nice work!`;
+    d.textContent = `You cracked the Hilo's number (${aiSecret}) before it guessed yours (${mySecret}). Nice work!`;
   } else {
     scoreAI++; document.getElementById('scoreAI').textContent = scoreAI;
-    t.className = 'rt lose'; t.textContent = '🤖 AI Wins!';
-    d.textContent = `The AI figured out your number (${mySecret}) before you found its (${aiSecret}). Try Easy mode or use the Hint button!`;
+    t.className = 'rt lose'; t.textContent = '🤖 Hilo Wins!';
+    d.textContent = `The Hilo figured out your number (${mySecret}) before you found its (${aiSecret}). Try Easy mode or use the Hint button!`;
   }
   document.getElementById('revealYou').textContent = mySecret;
   document.getElementById('revealAI').textContent  = aiSecret;
